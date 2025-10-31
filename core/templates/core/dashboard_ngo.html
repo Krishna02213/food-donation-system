@@ -1,0 +1,59 @@
+{% extends 'core/base.html' %}
+{% block content %}
+  <h2>NGO Dashboard</h2>
+  <h4>Pending Donations (Available to All)</h4>
+  <table class="table">
+    <tbody>
+      {% for donation in pending_donations %}
+      <tr>
+        <td>{{ donation.donor.organization_name }}</td>
+        <td>{{ donation.food_type }}</td>
+        <td>{{ donation.pickup_address }}</td>
+        <td>
+          <a href="{% url 'accept_donation' donation.id %}" class="btn btn-success btn-sm">Accept</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h4>My Accepted Donations</h4>
+<div class="table-responsive">
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Food Type</th>
+        <th scope="col">Status</th>
+        <th scope="col">Assigned Volunteer</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for donation in accepted_donations %}
+      <tr>
+        <td>{{ donation.food_type }}</td>
+        <td>{{ donation.get_status_display }}</td>
+        
+        <td>
+          {% if donation.assigned_to_volunteer %}
+            {{ donation.assigned_to_volunteer.user.username }}
+          {% else %}
+            <span class="text-muted">Not assigned</span>
+          {% endif %}
+        </td>
+
+        <td>
+          <a href="{% url 'assign_volunteer' donation.id %}" class="btn btn-secondary btn-sm">
+            {% if donation.assigned_to_volunteer %}
+              Re-assign
+            {% else %}
+              Assign
+            {% endif %}
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'core/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+  <h2>Assign Volunteer for Donation</h2>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">{{ donation.food_type }}</h5>
+      <p class="card-text">
+        <strong>From:</strong> {{ donation.donor.organization_name }}<br>
+        <strong>Pickup Address:</strong> {{ donation.pickup_address }}
+      </p>
+    </div>
+  </div>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <button type="submit" class="btn btn-primary mt-3">Assign Volunteer</button>
+  </form>
+{% endblock %}

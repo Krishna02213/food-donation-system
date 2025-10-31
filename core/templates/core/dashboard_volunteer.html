@@ -1,0 +1,21 @@
+{% extends 'core/base.html' %}
+{% block content %}
+  <h2>Volunteer Dashboard</h2>
+  <h4>Available for Pickup (Not yet assigned)</h4>
+  <h4>My Assigned Pickups</h4>
+  <table class="table">
+     <tbody>
+      {% for donation in assigned_pickups %}
+      <tr>
+        <td>{{ donation.food_type }}</td>
+        <td>{{ donation.pickup_address }}</td>
+        <td>{{ donation.donor.phone_number }}</td>
+        <td>
+          <a href="{% url 'mark_collected' donation.id %}" class="btn btn-info btn-sm">Mark as Collected</a>
+          <a href="{% url 'mark_delivered' donation.id %}" class="btn btn-success btn-sm">Mark as Delivered</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
